@@ -8,7 +8,36 @@ These skills turn repeatable work into reusable, evidence-driven workflows. Each
 
 | Skill | What it does |
 | --- | --- |
+| [Product Runbook](skills/product-runbook/SKILL.md) | Launch and improve a site, app, API or agent product with reusable development, QA, privacy, release, and coordination gates. |
 | [Operating Cadence](skills/operating-cadence/SKILL.md) | Establish an AI-native operating rhythm: daily reliability, daily product and growth, and a read-only weekly CEO briefing. |
+
+## Product Runbook
+
+Start every new product with a shared standard instead of rediscovering launch problems.
+
+- [Agent skill](skills/product-runbook/SKILL.md): the portable workflow and self-contained references.
+- [New project template](templates/new-project/README.md): repository-local AGENTS.md, harness pointers, project profile, handoff, objectives, experiments, release checklist, issue/PR templates, and a coordination check.
+- [Full runbook](templates/new-project/RUNBOOK.md): UX, data integrity, privacy, search/AEO, rich sharing previews, agent integration, tests, deploy verification, and ongoing learning.
+
+From a trusted, reviewed checkout (Node.js 24), create or update a project without overwriting existing files:
+
+```sh
+node scripts/bootstrap.mjs --target /path/to/project --dry-run
+node scripts/bootstrap.mjs --target /path/to/project
+```
+
+Fill in the project's configuration; add application-specific CI, branch protection and authorized deployment. For agents that don't auto-load repository instructions, explicitly ask them to read the root AGENTS.md and applicable RUNBOOK.md sections.
+
+### Maintain the canonical source
+
+Edit the generalized policy and starter files in `templates/new-project/`; bump VERSION for policy changes and regenerate the skill's reference copies with `node scripts/sync-runbook.mjs --write`. CI checks generated reference parity and the scripts. Use a reviewed PR to refresh any generated GitHub template from the new canonical release:
+
+```sh
+node scripts/sync-template.mjs --target /path/to/generated-template --previous /path/to/prior-release/templates/new-project
+node scripts/sync-template.mjs --target /path/to/generated-template --previous /path/to/prior-release/templates/new-project --apply
+```
+
+The sync tool refuses unknown or locally modified files, reports the exact plan, and never contacts a remote. Review and commit the generated changes separately. Do not use mirror sync on a real product repo. Use bootstrap or reviewed merges instead. Never include confidential incident evidence or project-specific data in this public repository.
 
 ## Operating Cadence
 
@@ -27,6 +56,8 @@ Inspired by Elad Gil's [AI 10X in 2027](https://blog.eladgil.com/p/ai-10x-in-202
 Clone this repository or obtain the individual skill folder. Copy the entire folder, including its references, into your agent host's supported skills directory or import it using that host's instructions. The `SKILL.md` format is the portable entry point; optional host-specific metadata is not required by other hosts.
 
 Try:
+
+- "Use Product Runbook to initialize this app, including QA, share previews, discovery and the release process."
 
 - "Use Operating Cadence to set up daily reliability and product checks and a weekly CEO briefing for this project. Start read-only."
 - "Run the reliability lane. Report only new material issues or verified fixes."
