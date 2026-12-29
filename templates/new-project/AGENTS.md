@@ -1,4 +1,4 @@
-# Universal project instructions — Product Runbook v1.1.0
+# Universal project instructions — Product Runbook v1.2.0
 
 Apply to humans and every coding agent in this repository. This is the shared entry point, not a substitute for the user's goal, applicable restrictions, or stricter local instructions. Canonical source: https://github.com/sachinag/builders-tools/tree/main/templates/new-project. See TEMPLATE-SOURCE.md for release provenance.
 
@@ -6,6 +6,9 @@ Apply to humans and every coding agent in this repository. This is the shared en
 1. Read this file, PROJECT.md, HANDOFF.md, OBJECTIVES.md, EXPERIMENTS.md and the relevant RUNBOOK.md sections **from current main**. If project configuration is missing, fill what can be verified and flag what is unknown. Know the live version, build/runtime versions, canonical source, production route, audience, data invariants, approved cost/permission limits.
 2. Inspect current main, open issues, PRs (including drafts), deploys, and recurring assignments. Reuse the existing issue; claim owner/branch/paths/success criteria, then open a linked draft PR early. Older overlapping work takes priority. Coordinate in the issue, not in private chats; no manufactured duplicate issues, unrelated edits or force-pushes to main. Before merge or release, recheck live metadata. Work in a fresh branch; preserve all other work and record handoff in the same PR.
 3. State the user outcome, smallest safe scope, invariants and evidence. Measure a baseline before changing anything when relevant. Use the product's existing design system, stack, tests and workflow. Read current pinned framework docs for uncertain APIs rather than guessing. Reversible choices are fine; clarify consequential uncertainty.
+
+## Verify freshness across handoffs
+At start, after a handoff and before packaging, merging or releasing, run `node scripts/check-freshness.mjs` if installed or perform the equivalent checks in RUNBOOK.md. Confirm the canonical base, work branch and predecessor's latest PR head. Preserve local changes and reconcile missing work before delivery. Treat previous handoffs as dated evidence. Recheck authoritative inputs, generated files, the delivered artifact and live state independently. Record unknowns explicitly when access is unavailable.
 
 ## Product rules — build for people and agents
 - Ship the usable end-to-end journey, not a mockup: fast time to first value, no unnecessary login, retain input through auth/navigation, accessible mobile and desktop, loading/empty/error/permission/offline and retry states, honest feedback and working links. Use cohesive original visuals, alt text, and real/verifiable imagery. No deceptive engagement, fabricated results, invented support channels, or promotional filler.

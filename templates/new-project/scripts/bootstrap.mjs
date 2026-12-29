@@ -11,7 +11,7 @@ export const scaffold = [
   '.github/copilot-instructions.md','.github/pull_request_template.md',
   '.github/ISSUE_TEMPLATE/change.md','.github/workflows/product-coordination.yml',
   '.agents/skills/product-runbook/SKILL.md','.claude/skills/product-runbook/SKILL.md',
-  'docs/agent-setup.md','scripts/check-coordination.mjs',
+  'docs/agent-setup.md','scripts/check-coordination.mjs','scripts/check-freshness.mjs',
 ];
 
 async function exists(file) {

@@ -2,6 +2,13 @@
 
 Current state of the project; read before acting. Lasting rules live in AGENTS.md. Keep sensitive data out. This blank starter is sourced from Builders Tools; see TEMPLATE-SOURCE.md. Populate project-specific evidence after creating the project.
 
+## Verification at handoff
+- UTC time, owner, issue and PR, canonical base and work branch with verified revisions
+- Local-only changes, predecessor work and remaining conflicts
+- Authoritative inputs and versions, generated outputs and package verification
+- Checks rerun and results, unknowns, rollback and next action
+- Link to delivery evidence with final commit and artifact digest
+
 ## Live state
 - As of:
 - Production URL/version/commit:

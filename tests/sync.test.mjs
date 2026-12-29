@@ -55,7 +55,10 @@ test('public bootstrap CLI works without installing dependencies',async t=>{
  await assert.rejects(access(join(target,'AGENTS.md')));
  execFileSync(process.execPath,[cli,'--target',target]);
  assert.match(await readFile(join(target,'AGENTS.md'),'utf8'),/builders-tools/);
- assert.match(await readFile(join(target,'TEMPLATE-SOURCE.md'),'utf8'),/1\.1\.0/);
+ const version=(await readFile(join(canonical,'VERSION'),'utf8')).trim();
+ assert.match(version,/^\d+\.\d+\.\d+$/);
+ assert.ok((await readFile(join(target,'TEMPLATE-SOURCE.md'),'utf8')).includes('Version: '+version+' (see VERSION).'));
+ await access(join(target,'scripts/check-freshness.mjs'));
 });
 test('standalone skill has generated equal references and only required frontmatter',async()=>{
  const path=fileURLToPath(new URL('../skills/product-runbook/SKILL.md',import.meta.url));
