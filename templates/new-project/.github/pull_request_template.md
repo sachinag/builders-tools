@@ -12,6 +12,9 @@ Mobile/desktop, failure states, permissions:
 Disclosures / not applicable / not verified:
 Expected artifact diff:
 
+Verified base and work branch revisions, UTC check time and outstanding local work:
+Authoritative inputs compared with delivered artifacts and live versions:
+
 ## Release & handoff
 - [ ] HANDOFF.md updated (owner, evidence, risks, rollback)
 - [ ] Exact candidate, current base, required CI/reviews, overlapping PRs checked

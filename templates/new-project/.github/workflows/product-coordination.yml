@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Require linked issue, handoff, and no older declared overlap
+      - name: Require current base, linked issue, handoff, and no older declared overlap
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/check-coordination.mjs

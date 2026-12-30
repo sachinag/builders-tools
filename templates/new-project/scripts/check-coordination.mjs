@@ -4,6 +4,10 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+export function requireCurrentBase(comparison) {
+  if (comparison?.behind_by !== 0) throw Error('PR head must include the current base. Sync and rerun checks.');
+}
+
 export function linkedIssues(body='') {
   return [...new Set([...body.matchAll(/\b(?:close[sd]?|fix(?:es|ed)?|resolve[sd]?)\s+#(\d+)\b/gi)].map(m=>Number(m[1])))];
 }
@@ -53,6 +57,10 @@ async function run() {
   }
   const currentPR = await get('/pulls/'+event.pull_request.number);
   if(currentPR.state!=='open') return;
+  if(currentPR.head.sha!==event.pull_request.head.sha) throw Error('PR head changed. Use the latest run.');
+  const base=await get('/commits/'+encodeURIComponent(currentPR.base.ref));
+  if(base.sha!==event.pull_request.base.sha) throw Error('Base moved. Sync the branch to run the current protected checker.');
+  requireCurrentBase(await get('/compare/'+base.sha+'...'+currentPR.head.sha+'?per_page=1'));
   const current=await snapshot(currentPR);
   const olderPRs=(await pages('/pulls?state=open&base='+encodeURIComponent(current.base))).filter(p=>p.number<current.number);
   const older=[]; for (const p of olderPRs) older.push(await snapshot(p));
