@@ -1,4 +1,4 @@
-# Universal project instructions — Product Runbook v1.2.0
+# Universal project instructions — Product Runbook v1.3.0
 
 Apply to humans and every coding agent in this repository. This is the shared entry point, not a substitute for the user's goal, applicable restrictions, or stricter local instructions. Canonical source: https://github.com/sachinag/builders-tools/tree/main/templates/new-project. See TEMPLATE-SOURCE.md for release provenance.
 

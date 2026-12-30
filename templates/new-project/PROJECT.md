@@ -25,4 +25,4 @@ Fill at kickoff; keep project-specific truth here. Blank/unknown is not authoriz
 - Approved schedules and owners:
 - Known limitations:
 
-Runbook version: 1.2.0. Read [AGENTS.md](AGENTS.md) and [RUNBOOK.md](RUNBOOK.md).
+Runbook version: 1.3.0. Read [AGENTS.md](AGENTS.md) and [RUNBOOK.md](RUNBOOK.md).
