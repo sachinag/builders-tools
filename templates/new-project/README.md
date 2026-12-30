@@ -2,7 +2,7 @@
 
 A practical, cross-agent operating system for creating, shipping and improving websites, mobile apps, APIs, and agent-enabled products. Start here instead of rediscovering the same launch and reliability problems.
 
-**Runbook version:** 1.2.0
+**Runbook version:** 1.3.0
 
 ## Check a working copy
 After setup, run `node scripts/check-freshness.mjs [remote] [base]` in the project. Defaults are `origin` and `main`. The command needs Git, a checked-out branch and read access to its remotes. It reports missing history and uncommitted work. Follow the [runbook](RUNBOOK.md) for artifact and deployment checks. The PR coordination workflow also checks that the submitted head includes the live base.
